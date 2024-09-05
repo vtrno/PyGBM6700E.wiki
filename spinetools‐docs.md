@@ -25,13 +25,13 @@ def dlt(a: np.ndarray)
 
 Performs the DLT
 
-Parameters
-----------
+**Parameters**
+
 a : np.ndarray
     Linear equation system matrix so that AX = 0
 
-Returns
--------
+**Returns**
+
 np.ndarray
     X vector that solves AX = 0
 
@@ -62,8 +62,8 @@ def scatter_vertebrae(x: list,
 
 Adds a scatter for a vertebra
 
-Parameters
-----------
+**Parameters**
+
 x : list
     X coordinates for the vertebrae  
 y : list
@@ -95,8 +95,8 @@ def save(filename: str = None)
 
 Saves the figure
 
-Parameters
-----------
+**Parameters**
+
 filename : str, optional
     Filename for the output, by default None
 
@@ -110,8 +110,8 @@ def plot_selected_beads(beads_data: dict, selected_beads: list) -> None
 
 Plots a 3D view of selected beads (in green over the two calibration plates A & B). This viz does NOT include plates C and D.
 
-Parameters
-----------
+**Parameters**
+
 beads_data : dict
     Original beads data.  
 selected_beads : list
@@ -131,15 +131,15 @@ Process files, load .mat and save figures
 def load_data(mat_file: str) -> Dict
 ```
 
-Reads a .mat file, and returns its content as nested dictionnaries
+Reads a .mat file, and **Returns** its content as nested dictionnaries
 
-Parameters
-----------
+**Parameters**
+
 mat_file : str
     Path to mat file  
 
-Returns
--------
+**Returns**
+
 Dict
     Content
 
@@ -153,13 +153,13 @@ def process_files(directory: str) -> pd.DataFrame
 
 Process mat files in a directory to create a dataframe aggregating data from different views
 
-Parameters
-----------
+**Parameters**
+
 directory : str
     Directory containing .mat files  
 
-Returns
--------
+**Returns**
+
 pd.DataFrame
     Dict with 2 keys : 2d and 3d, each associated to a dataframe with columns 'view', 'bead', 'x', 'y' ('z' for the 3D view)
 
@@ -188,8 +188,8 @@ def views() -> list
 
 Accesses the views
 
-Returns
--------
+**Returns**
+
 list
     List of views names
 
@@ -202,10 +202,10 @@ list
 def vertebrae() -> list
 ```
 
-Returns a list of all vertebrae
+**Returns** a list of all vertebrae
 
-Returns
--------
+**Returns**
+
 list
     vertebrae that make the spine
 
@@ -217,15 +217,15 @@ list
 def get(vertebra: str) -> Dict
 ```
 
-Returns the vertebra
+**Returns** the vertebra
 
-Parameters
-----------
+**Parameters**
+
 vertebra : str
     Vertebra name
 
-Returns
--------
+**Returns**
+
 Dict
     Points in both views making a specific vertebra
 
@@ -248,10 +248,10 @@ Wrapper for making manipulation of views for the same Vertebra easy
 def data() -> pd.DataFrame
 ```
 
-Returns the dataframe containing the points information about the vertebra
+**Returns** the dataframe containing the points information about the vertebra
 
-Returns
--------
+**Returns**
+
 pd.DataFrame
     Dataframe with attributes 'landmark_name', x and y for each view
 
@@ -265,8 +265,8 @@ def add_view(view_name: str, names: list, points: np.ndarray = None) -> None
 
 Adds points from a view to the vertebra data
 
-Parameters
-----------
+**Parameters**
+
 view_name : str
     Name of the view to add  
 names : list
@@ -288,20 +288,20 @@ def select_view(dataframe: pd.DataFrame, view: str) -> pd.DataFrame
 
 Selects a view in a dataframe
 
-Parameters
-----------
+**Parameters**
+
 dataframe : pd.DataFrame
     Source dataframe  
 view : str
     View name  
 
-Returns
--------
+**Returns**
+
 pd.DataFrame
     Dataframe only containing the selected view
 
-Raises
-------
+**Raises**
+
 ValueError
     View must be valid
 
@@ -316,8 +316,8 @@ def join_dataframes(dataframe_0: pd.DataFrame, dataframe_1: pd.DataFrame,
 
 Performs inner join operation on dataframes
 
-Parameters
-----------
+**Parameters**
+
 dataframe_0 : pd.DataFrame
     First dataframe  
 dataframe_1 : pd.DataFrame
@@ -325,8 +325,8 @@ dataframe_1 : pd.DataFrame
 key : str
     Key on which to perform the join  
 
-Returns
--------
+**Returns**
+
 pd.DataFrame
     Final dataframe
 
