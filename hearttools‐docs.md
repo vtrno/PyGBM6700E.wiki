@@ -471,12 +471,12 @@ Returns the labels of the vertices if they exist.
 - `np.ndarray` - The labels of the vertices.
 - `None` - If the labels do not exist.
 
-<a id="structures.plot"></a>
+<a id="structures.Pointcloud.plot"></a>
 
 #### plot
 
 ```python
-def plot(self, **kwargs) -> None
+def plot(**kwargs) -> None
 ```
 
 Plots the mesh, with color labels if available. Takes any argument you'd pass to go.Figure.
