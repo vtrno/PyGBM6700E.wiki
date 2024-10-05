@@ -216,64 +216,6 @@ Samples evenly spaced points from an array.
 
 - `np.ndarray` - Sampled array.
 
-<a id="utils.rectify"></a>
-
-#### rectify
-
-```python
-def rectify(
-        po1: np.ndarray, po2: np.ndarray
-) -> tuple[np.ndarray, np.ndarray, np.ndarray, np.ndarray]
-```
-
-Rectify two projection matrices.
-
-**Arguments**:
-
-- `po1` _np.ndarray_ - First projection matrix.
-- `po2` _np.ndarray_ - Second projection matrix.
-  
-
-**Returns**:
-
-  tuple[np.ndarray, np.ndarray, np.ndarray, np.ndarray]:
-  - Transformation matrix for the first projection matrix.
-  - Transformation matrix for the second projection matrix.
-  - New projection matrix for the first camera.
-  - New projection matrix for the second camera.
-
-<a id="utils.get_dicom_from_calib"></a>
-
-#### get\_dicom\_from\_calib
-
-```python
-def get_dicom_from_calib(k, r, t, dp)
-```
-
-Retrieve the DICOM parameters describing the view from the calibration parameters.
-
-**Arguments**:
-
-- `K` _array_like_ - Matrix of intrinsic parameters (3x3).
-- `R` _array_like_ - Rotation matrix (extrinsic) (3x3).
-- `T` _array_like_ - Translation vector (extrinsic) (3x1 or 1x3).
-- `DP` _float_ - Horizontal or vertical size of a pixel in mm.
-  
-
-**Returns**:
-
-- `float` - Distance from source to detector (image plane) in mm.
-- `float` - Distance from source to object (patient) in mm.
-- `float` - Primary angle in degrees.
-- `float` - Secondary angle in degrees.
-  
-
-**Notes**:
-
-  - The parameter DP is assumed to be fixed and provided as input.
-  - Coordinate systems are assumed to be the same as in BuildViewGeom().
-  - The skew is assumed to be null (K[0, 1] == 0).
-
 <a id="geometry"></a>
 
 # geometry
@@ -402,6 +344,64 @@ Levenberg-Marquardt nonlinear least squares algorithm.
 - `K(ndarray)` - Refined 3x3 camera intrinsic parameters matrix.
 - `R(ndarray)` - Refined 3x3 rotation matrix.
 - `t(ndarray)` - Refined 3x1 translation vector.
+
+<a id="utils.rectify"></a>
+
+#### rectify
+
+```python
+def rectify(
+        po1: np.ndarray, po2: np.ndarray
+) -> tuple[np.ndarray, np.ndarray, np.ndarray, np.ndarray]
+```
+
+Rectify two projection matrices.
+
+**Arguments**:
+
+- `po1` _np.ndarray_ - First projection matrix.
+- `po2` _np.ndarray_ - Second projection matrix.
+  
+
+**Returns**:
+
+  tuple[np.ndarray, np.ndarray, np.ndarray, np.ndarray]:
+  - Transformation matrix for the first projection matrix.
+  - Transformation matrix for the second projection matrix.
+  - New projection matrix for the first camera.
+  - New projection matrix for the second camera.
+
+<a id="utils.get_dicom_from_calib"></a>
+
+#### get\_dicom\_from\_calib
+
+```python
+def get_dicom_from_calib(k, r, t, dp)
+```
+
+Retrieve the DICOM parameters describing the view from the calibration parameters.
+
+**Arguments**:
+
+- `K` _array_like_ - Matrix of intrinsic parameters (3x3).
+- `R` _array_like_ - Rotation matrix (extrinsic) (3x3).
+- `T` _array_like_ - Translation vector (extrinsic) (3x1 or 1x3).
+- `DP` _float_ - Horizontal or vertical size of a pixel in mm.
+  
+
+**Returns**:
+
+- `float` - Distance from source to detector (image plane) in mm.
+- `float` - Distance from source to object (patient) in mm.
+- `float` - Primary angle in degrees.
+- `float` - Secondary angle in degrees.
+  
+
+**Notes**:
+
+  - The parameter DP is assumed to be fixed and provided as input.
+  - Coordinate systems are assumed to be the same as in BuildViewGeom().
+  - The skew is assumed to be null (K[0, 1] == 0).
 
 <a id="structures"></a>
 
