@@ -172,10 +172,6 @@ Reads an X-ray image from a file and returns it as a NumPy array.
 
 - `np.ndarray` - The X-ray image as a NumPy array.
 
-<a id="__init__"></a>
-
-# \_\_init\_\_
-
 <a id="utils"></a>
 
 # utils
