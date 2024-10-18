@@ -253,7 +253,7 @@ Builds the view geometry parameters from DICOM parameters
 - `geometry(dict)` - dict with two keys ('source', 'detector'). The 'source' key contains a dictionary with parameters used to build the view, such as u0, v0, f, K, R, T, P, world_position, sid, sod and angles.
 
 
-<a id="geometry.to_homogeneous"></a>
+<a id="geometry.calculate_3d_point"></a>
 
 #### calculate\_3d\_point
 
@@ -261,7 +261,7 @@ Builds the view geometry parameters from DICOM parameters
 def calculate_3d_point(u0: float, v0: float, u1: float, v1: float, L0: np.ndarray, L1: np.ndarray) -> np.ndarray
 ```
 
-Turns points to homogeneous coordinates
+Calculates a 3D point from 2 2D coordinates pairs and L0 & L1 DLT calibration coefficients
 
 **Arguments**:
 
